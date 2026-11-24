@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="115" viewBox="0 0 510 115" role="img" aria-labelledby="title">
+<title id="title">CatShareMAE = (1/7) · sum from c = 1 to 7 of |p̂_c − p_c|</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#111" font-family="DejaVu Serif, Times New Roman, serif"><text x="16" y="66" font-size="25">CatShareMAE =</text><g text-anchor="middle"><text x="253.5" y="47" font-size="24">1</text><path d="M240 57h27" stroke="#111" stroke-width="1.3"/><text x="253.5" y="86" font-size="24">7</text></g><text x="291" y="71" font-size="48">∑</text><text x="307" y="23" font-size="16">7</text><text x="285" y="99" font-size="16">c = 1</text><text x="341" y="66" font-size="32">|</text><text x="356" y="66" font-size="28" font-style="italic">p</text><path d="M359 47L365 42L371 47" fill="none" stroke="#111" stroke-width="1.2"/><text x="374" y="75" font-size="17" font-style="italic">c</text><text x="400" y="66" font-size="25">−</text><text x="435" y="66" font-size="28" font-style="italic">p</text><text x="453" y="75" font-size="17" font-style="italic">c</text><text x="472" y="66" font-size="32">|</text></g>
+</svg>

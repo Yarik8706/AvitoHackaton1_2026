@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="100" viewBox="0 0 730 100" role="img" aria-labelledby="title">
+<title id="title">F1 = 2 · Precision · Recall / (Precision + Recall) = 2TP / (2TP + FP + FN)</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#111" font-family="DejaVu Serif, Times New Roman, serif"><text x="16" y="57" font-size="25">F</text><text x="34" y="64" font-size="17">1</text><text x="55" y="57" font-size="25">=</text><g text-anchor="middle"><text x="265.5" y="38" font-size="24">2 · Precision · Recall</text><path d="M88 48h355" stroke="#111" stroke-width="1.3"/><text x="265.5" y="77" font-size="24">Precision + Recall</text></g><text x="460" y="57" font-size="25">=</text><g text-anchor="middle"><text x="606.0" y="38" font-size="24">2TP</text><path d="M505 48h202" stroke="#111" stroke-width="1.3"/><text x="606.0" y="77" font-size="24">2TP + FP + FN</text></g></g>
+</svg>

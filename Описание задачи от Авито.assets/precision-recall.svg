@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100" role="img" aria-labelledby="title">
+<title id="title">Precision = TP / (TP + FP); Recall = TP / (TP + FN)</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#111" font-family="DejaVu Serif, Times New Roman, serif"><text x="16" y="57" font-size="25">Precision =</text><g text-anchor="middle"><text x="245.0" y="38" font-size="24">TP</text><path d="M180 48h130" stroke="#111" stroke-width="1.3"/><text x="245.0" y="77" font-size="24">TP + FP</text></g><text x="344" y="57" font-size="25">Recall =</text><g text-anchor="middle"><text x="548.5" y="38" font-size="24">TP</text><path d="M481 48h135" stroke="#111" stroke-width="1.3"/><text x="548.5" y="77" font-size="24">TP + FN</text></g></g>
+</svg>
