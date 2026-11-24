@@ -1,0 +1,9 @@
+# macOS metadata
+.DS_Store
+DS_Store
+
+# Local Python and Jupyter files
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
