@@ -1,27 +1,39 @@
-# Запуск исследования данных
+# Запуск ноутбуков Авито
 
-`pipeline.ipynb` содержит исследовательские графики по пяти локальным CSV.
-Правила классификации, обучение и создание `submission.csv` в этот этап не входят.
+Все рабочие ноутбуки находятся в `notebooks/`. Сырые CSV хранятся в `data/`, подготовленные таблицы — в `prepared/`.
 
 ## Окружение
 
-Проверено с Python 3.12. Установить зависимости в окружение проекта:
+Проверено с Python 3.12. Для запуска всех ноутбуков установите зависимости в окружение проекта.
 
 ```bash
 uv pip install --python .venv/bin/python -r requirements-eda.txt
+uv pip install --python .venv/bin/python scikit-learn==1.9.1 catboost==1.2.10
 ```
 
-Открыть ноутбук, выбрать Python из `.venv` и выполнить Run All. Если Jupyter
-запускается из этого окружения, командный вариант:
+Откройте ноутбук, выберите Python из `.venv` и выполните **Run All**. Пути к CSV работают при запуске из корня проекта и из `notebooks/`. Если Jupyter запускается из этого окружения, исследование можно выполнить командой из корня проекта.
 
 ```bash
-.venv/bin/python -m nbconvert --execute --to notebook --inplace pipeline.ipynb
+.venv/bin/python -m nbconvert --execute --to notebook --inplace notebooks/pipeline.ipynb
 ```
 
-Рабочий каталог — корень проекта. Выводы и рисунки сохраняются в ноутбуке.
-PNG дополнительно сохраняются в `screenshots/<локальная дата>/eda-<время>/`;
-каждый запуск создаёт новый каталог и не перезаписывает прежние рисунки.
-Сырые CSV остаются без изменений.
+Выводы и рисунки сохраняются в ноутбуке. `pipeline.ipynb` также сохраняет PNG в новый каталог `screenshots/<локальная дата>/eda-<время>/` в корне проекта. `data_preparation.ipynb` создаёт подготовленные таблицы из `data/`. При наличии `prepared/` модельные эксперименты можно запускать напрямую.
+
+## Порядок и назначение
+
+| Ноутбук | Назначение |
+| --- | --- |
+| [data_preparation.ipynb](../notebooks/data_preparation.ipynb) | Очистка и агрегация сырых CSV. Пересоздаёт `prepared/`. |
+| [pipeline.ipynb](../notebooks/pipeline.ipynb) | Основное исследование данных. |
+| [eda.ipynb](../notebooks/eda.ipynb) | Дополнительный анализ глубины чатов. |
+| [pseudo_labeling_experiment.ipynb](../notebooks/pseudo_labeling_experiment.ipynb) | Поиск кандидатов, ручной просмотр и сравнение объёмов псевдоразметки. |
+| [rules_then_model.ipynb](../notebooks/rules_then_model.ipynb) | Базовый каскад с порогом 0,5. |
+| [cascade_preprocessing_experiment.ipynb](../notebooks/cascade_preprocessing_experiment.ipynb) | Сравнение моделей, стандартизации и ограничения крайних значений. |
+| [cascade_pseudo_labels_experiment.ipynb](../notebooks/cascade_pseudo_labels_experiment.ipynb) | Добавление псевдометок по соседям в каскад. |
+| [avito_messages_logistic.ipynb](../notebooks/avito_messages_logistic.ipynb) | Кластеры диалогов и логистическая регрессия. Выгружает `submission.csv` и `artifacts_messages/` в корень проекта. |
+| [final_deal_model.ipynb](../notebooks/final_deal_model.ipynb) | Модель из `origin/opra` (`fba3c0ce`). Выгружает `final_model_results/submission.csv`. |
+
+Все девять рабочих ноутбуков прошли сквозной запуск из `notebooks/` в проверочной копии проекта. У обеих тестовых выгрузок проверены схема и совпадение всех 15 274 уникальных `listing_id` с исходными объявлениями. Последние прогоны с подбором порога и Isolation Forest выполнены отдельно в памяти и описаны в итоговом отчёте. [Итоги экспериментов](../AVITO_DEAL_EXPERIMENTS.md)
 
 ## Если Jupyter не запускается в песочнице Codex
 
@@ -44,6 +56,8 @@ PNG дополнительно сохраняются в `screenshots/<лока�
 - Пределы: разрешение портов зависит от активной среды; успешный запуск
   ядра не заменяет проверку расчётов и изображений. Эта запись не даёт
   разрешения менять глобальную конфигурацию Jupyter.
+
+При проверке переноса все ячейки выполнили через `ipykernel.inprocess.manager.InProcessKernelManager`. Этот способ запускает ядро в процессе с проверочной программой и подходит, когда внешнее ядро не может открыть TCP- или IPC-сокет. Последовательное выполнение, таблицы и выгрузки проверены. Работа графического интерфейса Jupyter этим способом не проверяется.
 
 ## Ограничения интерпретации
 
