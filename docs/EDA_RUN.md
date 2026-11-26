@@ -32,8 +32,9 @@ uv pip install --python .venv/bin/python scikit-learn==1.9.1 catboost==1.2.10
 | [cascade_pseudo_labels_experiment.ipynb](../notebooks/cascade_pseudo_labels_experiment.ipynb) | Добавление псевдометок по соседям в каскад. |
 | [avito_messages_logistic.ipynb](../notebooks/avito_messages_logistic.ipynb) | Кластеры диалогов и логистическая регрессия. Выгружает `submission.csv` и `artifacts_messages/` в корень проекта. |
 | [final_deal_model.ipynb](../notebooks/final_deal_model.ipynb) | Модель из `origin/opra` (`fba3c0ce`). Выгружает `final_model_results/submission.csv`. |
+| [combined_model_comparison.ipynb](../notebooks/combined_model_comparison.ipynb) | Логистическая регрессия и CatBoost на общих разбиениях по продавцам. Сравнивает признаки, источники и объёмы псевдометок, а также отсечение 5% кандидатов через Isolation Forest. Создаёт `combined_model_results/comparison.csv`, `pseudo_label_quality.csv` и `submission.csv`. |
 
-Все девять рабочих ноутбуков прошли сквозной запуск из `notebooks/` в проверочной копии проекта. У обеих тестовых выгрузок проверены схема и совпадение всех 15 274 уникальных `listing_id` с исходными объявлениями. Последние прогоны с подбором порога и Isolation Forest выполнены отдельно в памяти и описаны в итоговом отчёте. [Итоги экспериментов](../AVITO_DEAL_EXPERIMENTS.md)
+Первые девять ноутбуков прошли сквозной запуск из `notebooks/` в проверочной копии проекта. У обеих тестовых выгрузок проверены схема и совпадение всех 15 274 уникальных `listing_id` с исходными объявлениями. Ранние прогоны с Isolation Forest выполнены в памяти. Для повторения сравнения на единых разбиениях используйте `combined_model_comparison.ipynb`. [Итоги экспериментов](../AVITO_DEAL_EXPERIMENTS.md)
 
 ## Если Jupyter не запускается в песочнице Codex
 
@@ -58,6 +59,8 @@ uv pip install --python .venv/bin/python scikit-learn==1.9.1 catboost==1.2.10
   разрешения менять глобальную конфигурацию Jupyter.
 
 При проверке переноса все ячейки выполнили через `ipykernel.inprocess.manager.InProcessKernelManager`. Этот способ запускает ядро в процессе с проверочной программой и подходит, когда внешнее ядро не может открыть TCP- или IPC-сокет. Последовательное выполнение, таблицы и выгрузки проверены. Работа графического интерфейса Jupyter этим способом не проверяется.
+
+При ошибке `PermissionError` на `~/.jupyter/migrated` конвертация останавливается до чтения ноутбука, даже при указании доступного `--output-dir`. HTML-превью `combined_model_comparison.ipynb` удалось получить с `JUPYTER_CONFIG_DIR`, указывающим на новый временный каталог. Эта настройка устраняет отказ на записи конфигурации. Для сквозного выполнения ячеек в среде с запретом на локальные сокеты по-прежнему подходит ядро в текущем процессе.
 
 ## Ограничения интерпретации
 
